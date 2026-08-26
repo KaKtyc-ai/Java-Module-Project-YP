@@ -16,7 +16,23 @@ public class Main {
             String nameCars = scanner.nextLine();
 
             System.out.print("Введите скорость машины (число): ");
-            double speedCars = scanner.nextInt();
+
+            double speedCars = 0;
+            boolean isValid = false;
+
+            while (!isValid) {
+                if (scanner.hasNextDouble()) {
+                    speedCars = scanner.nextDouble();
+                    if (speedCars >= 1 && speedCars <= 300) {
+                        isValid = true;
+                    } else {
+                        System.out.print("Ошибка: скорость должна быть от 1 до 300 км/ч. Попробуйте снова: ");
+                        }
+                } else {
+                    System.out.print("Ошибка: введите только число! Попробуйте снова: ");
+                    scanner.nextLine();
+                }
+            }
             scanner.nextLine();
             Cars newCar = new Cars(nameCars, speedCars);
             race.addCar(newCar);
